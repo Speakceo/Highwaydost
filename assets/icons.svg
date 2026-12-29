@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="13" fill="#df4c16"/>
+      <path fill="#ffcd68" d="M7 23a15 15 0 0 1 30 0Z"/>
+      <path d="M4 25h11m14 0h11M8 29h4m20 0h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="m9 37 11-17h4l11 17h-9l-4-15-4 15z" fill="#fff"/>
+      <path d="M22 28v2m0 3v4" stroke="#fff" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3v6c0 6-6 10-9 11-3-1-9-5-9-11V5c3 0 6-1 9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></symbol>
+    <symbol id="chai" viewBox="0 0 24 24"><path d="M3 9h14v5a7 7 0 0 1-14 0V9Zm14 1h2a3 3 0 1 1 0 6h-2M2 21h17M6 5V3m4 2V2m4 3V3"/></symbol>
+    <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm11-1h3v3h4m-7 0v4m4 0h3m0-8v.1"/></symbol>
+    <symbol id="meal" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0H3Zm-1 4h20M12 7V4m-2 0h4M7 13l2-2"/></symbol>
+    <symbol id="shop" viewBox="0 0 24 24"><path d="M4 11v10h16V11M3 4h18l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0zM9 21v-6h6v6"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Zm6-2v14m6-12v14"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Zm4 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
