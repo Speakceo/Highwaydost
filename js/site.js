@@ -522,6 +522,10 @@
   }
 
   document.querySelectorAll("[data-join-form]").forEach(function (form) {
+    const plan = new URLSearchParams(location.search).get("plan");
+    if (Array.from(form.plan.options).some(option => option.value === plan)) {
+      form.plan.value = plan;
+    }
     // Use the localized validation messages even when the browser UI is English.
     form.noValidate = true;
     form.phone.addEventListener("input", () => {
@@ -556,7 +560,8 @@
               "<p><strong>" + escapeHtml(form.dhaba.value.trim()) + "</strong></p>"
               + "<p>" + escapeHtml(form.highway.value) + (form.city.value.trim() ? " · " + escapeHtml(form.city.value.trim()) : "") + "</p>"
               + "<p>" + escapeHtml(form.phone.value.trim()) + "</p>"
-              + "<p>" + facilities.map(key => escapeHtml(t(key))).join(" · ") + "</p>";
+              + "<p>" + facilities.map(key => escapeHtml(t(key))).join(" · ") + "</p>"
+              + "<p>" + escapeHtml(form.plan.selectedOptions[0].text) + "</p>";
           });
         }
         showStep(form, step);
@@ -588,6 +593,7 @@
       }
       saveOwner({
         listingId: "sai-prasad",
+        plan: form.plan.value,
         dhaba: form.dhaba.value.trim(),
         highway: form.highway.value,
         city: form.city.value.trim() || "Highway stop",

@@ -40,7 +40,7 @@
           <span class="kicker"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shop"/></svg> Dhaba membership</span>
           <h1>Bring your dhaba <em>onto the map.</em></h1>
           <p>Keep the name above your door. We’ll check the location and facilities before your listing goes up.</p>
-          <p class="assurance"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> No payment until verification</p><a class="text-link" href="for-dhabas.html">What’s included? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+          <p class="assurance"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> No payment until verification</p><a class="text-link" href="pricing.html">Compare plans <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
         </div>
         <form class="form panel" data-join-form>
           <h2>Dhaba application</h2>
@@ -51,6 +51,16 @@
             <li data-step-label="3">3 · Review</li>
           </ol>
           <div data-step="1">
+            <label>Membership plan
+              <select name="plan">
+                <option value="starter-month">Starter · Monthly · ₹799</option>
+                <option value="starter-year">Starter · Yearly · ₹7,990</option>
+                <option value="pro-month">Pro · Monthly · ₹1,499</option>
+                <option value="pro-year">Pro · Yearly · ₹14,990</option>
+                <option value="premium-month">Premium · Monthly · ₹1,999</option>
+                <option value="premium-year">Premium · Yearly · ₹19,990</option>
+              </select>
+            </label>
             <label>Dhaba name<input name="dhaba" required autocomplete="organization" placeholder="As written on your signboard"></label>
             <label>Highway<select name="highway" required><option value="">Choose highway</option><option>NH48</option><option>NH44</option><option>NH65</option></select></label>
             <label>City or landmark (optional)<input name="city" placeholder="Town or nearest toll plaza"></label>
@@ -68,7 +78,7 @@
           </div>
           <div data-step="3" hidden>
             <div class="review-box" data-review></div>
-            <label class="check"><input type="checkbox" name="agree"> I want monthly Highway Dost membership for this dhaba.</label>
+            <label class="check"><input type="checkbox" name="agree"> I confirm my plan selection for this dhaba.</label>
             <div class="band-cta">
               <button type="button" class="btn btn-ghost" data-back>Back</button>
               <button type="submit" class="btn">Save preview application <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button>
@@ -113,6 +123,12 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+    </div>
+    <div class="wrap foot-policies">
+      <a href="pricing.html">Pricing</a>
+      <a href="terms.html">Terms and conditions</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="refund.html">Cancellation and refund policy</a>
     </div>
     <p class="wrap foot-copy">© 2026 Highway Dost.</p>
   </footer>

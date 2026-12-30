@@ -404,7 +404,17 @@ h2, .step, .card { scroll-margin-top: 96px; }
 .site-foot ul { margin: 8px 0 0; padding: 0; list-style: none; }
 .site-foot li { margin: 6px 0; }
 .site-foot .brand { color: var(--white); }
-.foot-copy { margin-top: 28px; color: #cbb9ab; font-size: 0.86rem; }
+.foot-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  border-top: 1px solid #ffffff30;
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: .92rem;
+}
+.foot-policies a:is(:hover, [aria-current]) { color: var(--gold); text-decoration: underline; }
+.foot-copy { margin-top: 18px; color: #cbb9ab; font-size: 0.86rem; }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
 .panel { padding: 20px; }
