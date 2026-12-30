@@ -219,10 +219,16 @@
   margin-top: 40px;
 }
 .story-grid p { line-height: 1.75; color: #f1e3d6; }
-.story-quotes { padding-left: 9%; border-left: 1px dashed #ffcb8366; }
-.story-quotes h3, .story-quotes p { font: 600 .83rem/1.6 var(--font); }
-.story-quotes blockquote { margin: 24px 0 0; font: 500 clamp(1.32rem, 2vw, 1.7rem)/1.35 var(--display); }
+.story-grid figure { margin: 0; }
+.story-grid img {
+  width: 100%;
+  height: clamp(200px, 22vw, 340px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+.story-grid h3 { margin: 22px 0 0; }
+.story-credits { display: block; margin-top: 28px; color: #dfcbbb; font-size: .78rem; line-height: 1.7; }
+.story-credits a { text-decoration: underline; }
 @media (max-width: 760px) {
   .story-grid { grid-template-columns: 1fr; }
-  .story-quotes { padding: 28px 0 0; border: 0; border-top: 1px dashed #ffcb8366; }
 }
