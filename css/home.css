@@ -204,3 +204,25 @@
 @media (prefers-reduced-motion: reduce) {
   .screen-switch button:hover, .benefits a:hover .icon, .home .btn:hover { transform: none; }
 }
+
+.owner-story {
+  scroll-margin-top: var(--header);
+  background: linear-gradient(110deg, #1a100afa, #27150af2), url("../assets/img/highway-night.jpg") center / cover;
+  color: var(--paper);
+}
+.owner-story :is(.kicker, .text-link, h3) { color: var(--gold); }
+.owner-story h2 { max-width: 27ch; }
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 7vw, 110px);
+  margin-top: 40px;
+}
+.story-grid p { line-height: 1.75; color: #f1e3d6; }
+.story-quotes { padding-left: 9%; border-left: 1px dashed #ffcb8366; }
+.story-quotes h3, .story-quotes p { font: 600 .83rem/1.6 var(--font); }
+.story-quotes blockquote { margin: 24px 0 0; font: 500 clamp(1.32rem, 2vw, 1.7rem)/1.35 var(--display); }
+@media (max-width: 760px) {
+  .story-grid { grid-template-columns: 1fr; }
+  .story-quotes { padding: 28px 0 0; border: 0; border-top: 1px dashed #ffcb8366; }
+}

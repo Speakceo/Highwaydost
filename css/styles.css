@@ -631,3 +631,53 @@ h2, .step, .card { scroll-margin-top: 96px; }
   .site .top .btn svg { display: none; }
   .site .foot-grid { grid-template-columns: 1fr; }
 }
+
+.language {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+.language .icon { position: absolute; left: 11px; pointer-events: none; width: 19px; }
+.language select {
+  color: inherit;
+  padding: 6px 4px 6px 35px;
+  min-height: 42px;
+  font-size: .83rem;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  border-radius: inherit;
+  cursor: pointer;
+}
+html:not(:lang(en)) .site :is(h1, h2, h3, .kicker, strong, .phone-name, blockquote) {
+  letter-spacing: normal;
+  line-height: 1.32;
+}
+html:not(:lang(en)) .site .hero h1 em { white-space: normal; }
+html:not(:lang(en)) .site main { overflow-wrap: anywhere; }
+html:not(:lang(en)) .site .hero-copy { min-width: 0; }
+@media (max-width: 1190px) {
+  .site .nav { gap: 12px; }
+  .site .nav a { font-size: .8rem; }
+  .site .top .btn { padding-inline: 12px; }
+}
+@media (max-width: 1100px) {
+  .language { width: 42px; flex: none; }
+  .language select { opacity: 0; width: 100%; padding: 0; }
+  .language:focus-within { outline: 2px solid var(--saffron); }
+}
+@media (max-width: 980px) {
+  .site .nav a { font-size: .95rem; }
+}
+@media (max-width: 440px) {
+  .site .top .btn svg { display: none; }
+  .site .top .btn { white-space: normal; text-align: center; padding-inline: 8px; }
+  .site .top .brand { font-size: .9rem; }
+}
+@media (max-width: 350px) {
+  .site .top .brand span { display: none; }
+}

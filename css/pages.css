@@ -56,6 +56,7 @@
 .discover-page .banner { padding-bottom: 100px; }
 .filters, .filter, .select-box { display: flex; align-items: center; }
 .route-bar {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 14px;
@@ -273,7 +274,8 @@
   .intro p { font-size: .96rem; }
   .inner .kicker { font-size: .66rem; }
   .wrap.results, .workspace { padding-block: 36px 54px; }
-  .filters { margin-top: -92px; margin-bottom: 32px; gap: 0 20px; padding: 16px; }
+  .filters { margin-bottom: 32px; gap: 0 20px; padding: 16px; }
+  .filters input[type="search"] { width: 100%; min-width: 0; }
   .filters .select-box { margin-bottom: 8px; }
   .filters select { flex: 1; }
   .filter, .reset { font-size: .8rem; }

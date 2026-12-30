@@ -1,4 +1,17 @@
 (function () {
+  const t = window.dostText;
+  function localized(render) {
+    render();
+    window.addEventListener("dost:language", render);
+  }
+  // A status can be replaced repeatedly; only re-render its latest message.
+  const messages = new Map();
+  function message(node, render) {
+    messages.set(node, render);
+    render();
+  }
+  window.addEventListener("dost:language", () => messages.forEach(render => render()));
+
   const dhabas = [
     {
       id: "sai-prasad", name: "Sai Prasad Dhaba", highway: "NH48", city: "Khed", km: 42,
@@ -133,7 +146,7 @@
   }
 
   function mapsUrl(d) {
-    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.name + " " + d.city + " " + d.highway);
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([d.name, d.city, d.highway].join(" "));
   }
 
   const params = new URLSearchParams(location.search);
@@ -222,17 +235,17 @@
     const remaining = 5 - data.stamps.length;
     root.querySelector("[data-points]").textContent = String(data.points);
     root.querySelector("[data-chai]").textContent = remaining <= 0
-      ? (data.redeemed ? "Preview chai marked as used" : "Free chai unlocked")
-      : remaining + (remaining === 1 ? " stop" : " stops") + " to free chai";
+      ? t(data.redeemed ? "Preview chai marked as used" : "Free chai unlocked")
+      : t(remaining === 1 ? "1 stop to free chai" : "{n} stops to free chai", {n: remaining});
     const stamps = root.querySelector("[data-stamps]");
     stamps.innerHTML = [0, 1, 2, 3, 4].map(function (i) {
       const id = data.stamps[i];
       const dhaba = id ? byId(id) : null;
       return dhaba
-        ? `<div class="stamp on" role="img" title="${dhaba.name}" aria-label="Stamp from ${dhaba.name}">${icon("shield")}</div>`
+        ? `<div class="stamp on" role="img" title="${t(dhaba.name)}" aria-label="${t("Stamp from {name}", {name: t(dhaba.name)})}">${icon("shield")}</div>`
         : `<div class="stamp">${i + 1}</div>`;
     }).join("");
-    const cities = data.stamps.map(byId).filter(Boolean).map(d => d.city);
+    const cities = data.stamps.map(byId).filter(Boolean).map(d => t(d.city));
     if (cities.length) {
       const route = document.createElement("span");
       route.className = "stamp-route";
@@ -241,23 +254,23 @@
     }
   }
 
-  document.querySelectorAll("[data-passport]").forEach(renderPassport);
+  localized(() => document.querySelectorAll("[data-passport]").forEach(renderPassport));
 
   function cardHtml(d, extra) {
     return `<article class="dhaba-card">
       <a class="stop-cover" data-stop="${d.id}" href="dhaba.html?id=${d.id}">
-        <span>${icon("pin")}${d.city} · ${d.highway}${extra || ""}</span>
+        <span>${icon("pin")}${t(d.city)} · ${d.highway}${extra || ""}</span>
         <b class="score">${icon("star")}${score(d)}</b>
       </a>
       <div class="stop-info">
-        <h3><a href="dhaba.html?id=${d.id}">${liveName(d)}</a>${icon("shield")}</h3>
+        <h3><a href="dhaba.html?id=${d.id}">${escapeHtml(t(liveName(d)))}</a>${icon("shield")}</h3>
         <div class="chips">
-          <span class="chip good">${d.washroomTag}</span>
-          <span class="chip">${d.parking}</span>
-          ${d.thali ? '<span class="chip award">Highway thali</span>' : ""}
+          <span class="chip good">${t(d.washroomTag)}</span>
+          <span class="chip">${t(d.parking)}</span>
+          ${d.thali ? '<span class="chip award">' + t("Highway thali") + '</span>' : ""}
         </div>
-        <p>${icon("meal")}${liveOffer(d)}</p>
-        <a class="text-link" href="dhaba.html?id=${d.id}">Open listing ${icon("arrow")}</a>
+        <p>${icon("meal")}${escapeHtml(t(liveOffer(d)))}</p>
+        <a class="text-link" href="dhaba.html?id=${d.id}">${t("Open listing")} ${icon("arrow")}</a>
       </div>
     </article>`;
   }
@@ -289,35 +302,39 @@
 
     function paint() {
       const route = activeRoute();
+      if (route) highway.value = route.highway;
       const q = (query && query.value.trim().toLowerCase()) || "";
       let rows = dhabas.filter(function (d) {
         return (highway.value === "all" || d.highway === highway.value)
           && (!thali.checked || d.thali)
           && (!truck.checked || /truck/i.test(d.parking))
           && (!clean.checked || d.washroomTag === "Clean washroom")
-          && (!q || (d.name + " " + d.city + " " + d.highway).toLowerCase().includes(q));
+          && (!q || [d.name, liveName(d), d.city, d.highway, t(d.city), t(liveName(d))].join(" ").toLowerCase().includes(q));
       });
       if (route) {
         const order = route.stops.slice();
         if (from.value === route.to) order.reverse();
         rows = order.map(byId).filter(function (d) { return rows.includes(d); });
-        highway.value = route.highway;
       }
       if (routeNote) {
         routeNote.textContent = route
-          ? "Preview stops ahead from " + from.value + " to " + to.value + " on " + route.highway + "."
-          : "Choose a sample route to see stops ahead, or browse every preview listing.";
+          ? t("Preview stops ahead from {from} to {to} on {road}.", {from: t(from.value), to: t(to.value), road: route.highway})
+          : t("Choose a sample route to see stops ahead, or browse every preview listing.");
       }
-      discover.querySelector("[data-result-count]").textContent = rows.length + (rows.length === 1 ? " preview stop" : " preview stops");
+      discover.querySelector("[data-result-count]").textContent = t(rows.length === 1 ? "1 preview stop" : "{n} preview stops", {n: rows.length});
       if (revealObserver) list.querySelectorAll(".dhaba-card").forEach(el => revealObserver.unobserve(el));
       list.innerHTML = rows.map(function (d) {
-        const extra = route ? " · " + d.km + " km" : "";
+        const extra = route ? " · " + t("{n} km", {n: d.km}) : "";
         return cardHtml(d, extra);
-      }).join("") || '<p class="empty">No preview stops match. Choose another highway, route or clear the filters.</p>';
+      }).join("") || '<p class="empty">' + t("No preview stops match. Choose another highway, route or clear the filters.") + '</p>';
       observeReveals(list);
     }
 
-    filters.addEventListener("change", paint);
+    filters.addEventListener("change", event => {
+      // The search field already renders on input. Replacing its results on
+      // blur would remove the listing link between pointerdown and click.
+      if (event.target !== query) paint();
+    });
     if (query) query.addEventListener("input", paint);
     const routeForm = discover.querySelector("[data-route]");
     if (routeForm) {
@@ -336,7 +353,7 @@
       if (to) to.value = "";
       paint();
     });
-    paint();
+    localized(paint);
   }
 
   const board = document.querySelector("[data-leaderboard]");
@@ -352,21 +369,21 @@
       board.innerHTML = rows.map(function (d, i) {
         if (i && value(d) !== value(rows[i - 1])) rank = i + 1;
         const cells = categories.map(category =>
-          `<td class="${category === key ? "selected" : ""}" data-label="${category[0].toUpperCase() + category.slice(1)}">${d[category].toFixed(1)}</td>`
+          `<td class="${category === key ? "selected" : ""}" data-label="${t(category[0].toUpperCase() + category.slice(1))}">${d[category].toFixed(1)}</td>`
         ).join("");
         return `<tr>
           <td><span class="rank" data-rank="${rank}">${rank}</span></td>
-          <td><a href="dhaba.html?id=${d.id}">${liveName(d)}</a><small>${d.city} · ${d.highway}</small></td>
+          <td><a href="dhaba.html?id=${d.id}">${escapeHtml(t(liveName(d)))}</a><small>${t(d.city)} · ${d.highway}</small></td>
           ${cells}
           <td><span class="score">${icon("star")}${score(d)}</span></td>
         </tr>`;
       }).join("");
     }
     sort.addEventListener("change", rankStops);
-    rankStops();
+    localized(rankStops);
     const cleanest = dhabas.slice().sort(function (a, b) { return b.washroom - a.washroom; })[0];
     const cleanEl = document.querySelector("[data-cleanest]");
-    if (cleanEl) cleanEl.textContent = cleanest.name + " · washroom " + cleanest.washroom.toFixed(1);
+    localized(() => { cleanEl.textContent = t(cleanest.name) + " · " + t("washroom") + " " + cleanest.washroom.toFixed(1); });
   }
 
   const listing = document.querySelector("[data-listing]");
@@ -374,21 +391,23 @@
     const dhaba = byId(params.get("id") || "sai-prasad") || dhabas[0];
     const savedOwner = owner();
     const named = savedOwner && savedOwner.listingId === dhaba.id && savedOwner.dhaba ? savedOwner : null;
-    listing.querySelector("[data-name]").textContent = named ? named.dhaba : dhaba.name;
-    listing.querySelector("[data-meta]").textContent = (named ? named.highway + " · " + named.city : dhaba.highway + " · " + dhaba.city) + " · Sample listing";
-    listing.querySelector("[data-score]").innerHTML = icon("star") + score(dhaba);
-    listing.querySelector("[data-offer]").textContent = liveOffer(dhaba);
-    listing.querySelector("[data-hours]").textContent = dhaba.hours;
-    listing.querySelector("[data-landmark]").textContent = dhaba.landmark;
-    listing.querySelector("[data-food]").textContent = dhaba.food.toFixed(1);
-    listing.querySelector("[data-wash]").textContent = dhaba.washroom.toFixed(1);
-    listing.querySelector("[data-service]").textContent = dhaba.service.toFixed(1);
-    listing.querySelector("[data-chips]").innerHTML =
-      `<span class="chip good">${dhaba.washroomTag}</span><span class="chip">${dhaba.parking}</span>`
-      + (dhaba.thali ? '<span class="chip award">Highway thali</span>' : "");
-    listing.querySelector("[data-menu]").innerHTML = liveMenu(dhaba).map(function (item) {
-      return `<li>${icon("meal")}<span>${escapeHtml(item)}</span></li>`;
-    }).join("");
+    localized(() => {
+      listing.querySelector("[data-name]").textContent = named ? t(named.dhaba) : t(dhaba.name);
+      listing.querySelector("[data-meta]").textContent = (named ? named.highway + " · " + t(named.city) : dhaba.highway + " · " + t(dhaba.city)) + " · " + t("Sample listing");
+      listing.querySelector("[data-score]").innerHTML = icon("star") + score(dhaba);
+      listing.querySelector("[data-offer]").textContent = t(liveOffer(dhaba));
+      listing.querySelector("[data-hours]").textContent = t(dhaba.hours);
+      listing.querySelector("[data-landmark]").textContent = t(dhaba.landmark);
+      listing.querySelector("[data-food]").textContent = dhaba.food.toFixed(1);
+      listing.querySelector("[data-wash]").textContent = dhaba.washroom.toFixed(1);
+      listing.querySelector("[data-service]").textContent = dhaba.service.toFixed(1);
+      listing.querySelector("[data-chips]").innerHTML =
+        `<span class="chip good">${t(dhaba.washroomTag)}</span><span class="chip">${t(dhaba.parking)}</span>`
+        + (dhaba.thali ? '<span class="chip award">' + t("Highway thali") + '</span>' : "");
+      listing.querySelector("[data-menu]").innerHTML = liveMenu(dhaba).map(function (item) {
+        return `<li>${icon("meal")}<span>${escapeHtml(t(item))}</span></li>`;
+      }).join("");
+    });
     listing.querySelectorAll("[data-qr]").forEach(function (link) {
       link.href = "scan.html?dhaba=" + dhaba.id;
     });
@@ -400,8 +419,11 @@
     if (alertBtn && alertBox) {
       alertBtn.addEventListener("click", function () {
         alertBox.hidden = false;
-        alertBox.textContent = "Preview alert: " + dhaba.name + " is about " + Math.max(4, Math.round(dhaba.km / 10))
-          + " km ahead on " + dhaba.highway + ". " + dhaba.washroomTag + " · " + dhaba.parking + ".";
+        message(alertBox, () => {
+          alertBox.textContent = t("Preview alert: {name} is about {n} km ahead on {road}.", {
+            name: t(dhaba.name), n: Math.max(4, Math.round(dhaba.km / 10)), road: dhaba.highway
+          }) + " " + t(dhaba.washroomTag) + " · " + t(dhaba.parking) + ".";
+        });
       });
     }
   }
@@ -409,10 +431,12 @@
   const scan = document.querySelector("[data-scan]");
   if (scan) {
     const dhaba = byId(params.get("dhaba") || "sai-prasad") || dhabas[0];
-    scan.querySelector("[data-dhaba-name]").textContent = dhaba.name;
-    scan.querySelector("[data-dhaba-meta]").textContent = dhaba.highway + " · " + dhaba.city + " · Sample listing";
-    const snap = scan.querySelector("[data-scan-offer]");
-    if (snap) snap.textContent = liveOffer(dhaba);
+    localized(() => {
+      scan.querySelector("[data-dhaba-name]").textContent = t(dhaba.name);
+      scan.querySelector("[data-dhaba-meta]").textContent = dhaba.highway + " · " + t(dhaba.city) + " · " + t("Sample listing");
+      const snap = scan.querySelector("[data-scan-offer]");
+      if (snap) snap.textContent = t(liveOffer(dhaba));
+    });
     const listingLink = scan.querySelector("[data-listing-link]");
     if (listingLink) listingLink.href = "dhaba.html?id=" + dhaba.id;
     const ratings = { food: 0, washroom: 0, service: 0 };
@@ -434,7 +458,7 @@
       if (!ratings.food || !ratings.washroom || !ratings.service) {
         status.hidden = false;
         status.className = "status error";
-        status.textContent = "Rate food, washroom, and service before you collect the stamp.";
+        message(status, () => { status.textContent = t("Rate food, washroom, and service before you collect the stamp."); });
         return;
       }
       const data = wallet();
@@ -448,9 +472,11 @@
       const next = dhabas.find(function (d) { return !data.stamps.includes(d.id); });
       status.hidden = false;
       status.className = "status ok";
-      status.innerHTML = (newStamp ? "Stamp collected at " + dhaba.name + "." : "Rating saved. You already have this stamp.")
-        + " +20 points." + (data.chai ? " Free chai unlocked in your preview wallet." : "")
-        + (next ? ' Next preview stop: <a href="dhaba.html?id=' + next.id + '">' + next.name + "</a>." : " You have visited every preview stop.");
+      message(status, () => {
+        status.innerHTML = (newStamp ? t("Stamp collected at {name}.", {name: t(dhaba.name)}) : t("Rating saved. You already have this stamp."))
+          + " " + t("+20 points.") + (data.chai && !data.redeemed ? " " + t("Free chai unlocked in your preview wallet.") : "")
+          + " " + (next ? `${t("Next preview stop:")} <a href="dhaba.html?id=${next.id}">${t(next.name)}</a>.` : t("You have visited every preview stop."));
+      });
       renderPassport(scan.querySelector("[data-passport]"));
     });
   }
@@ -459,18 +485,18 @@
   if (walletPage) {
     const data = wallet();
     const history = walletPage.querySelector("[data-history]");
-    if (history) {
+    if (history) localized(() => {
       history.innerHTML = data.ratings.length
         ? data.ratings.slice().reverse().map(function (row) {
           const dhaba = byId(row.id);
-          return `<li><strong>${dhaba ? dhaba.name : "Preview stop"}</strong><span>Food ${row.food} · Washroom ${row.washroom} · Service ${row.service}</span>${row.note ? "<em>" + escapeHtml(row.note) + "</em>" : ""}</li>`;
+          return `<li><strong>${t(dhaba ? dhaba.name : "Preview stop")}</strong><span>${t("Food")} ${row.food} · ${t("Washroom")} ${row.washroom} · ${t("Service")} ${row.service}</span>${row.note ? "<em>" + escapeHtml(row.note) + "</em>" : ""}</li>`;
         }).join("")
-        : "<li>No preview ratings yet. Scan a table QR to start your wallet.</li>";
-    }
+        : `<li>${t("No preview ratings yet. Scan a table QR to start your wallet.")}</li>`;
+    });
     const redeem = walletPage.querySelector("[data-redeem]");
     const redeemStatus = walletPage.querySelector("[data-redeem-status]");
     if (redeem) {
-      redeem.hidden = data.chai < 1;
+      redeem.hidden = data.chai < 1 || data.redeemed;
       redeem.addEventListener("click", function () {
         const next = wallet();
         next.redeemed = true;
@@ -479,7 +505,7 @@
         if (redeemStatus) {
           redeemStatus.hidden = false;
           redeemStatus.className = "status ok";
-          redeemStatus.textContent = "Preview chai marked as used on this device. It cannot be redeemed at a real dhaba.";
+          message(redeemStatus, () => { redeemStatus.textContent = t("Preview chai marked as used on this device. It cannot be redeemed at a real dhaba."); });
         }
         document.querySelectorAll("[data-passport]").forEach(renderPassport);
       });
@@ -496,6 +522,12 @@
   }
 
   document.querySelectorAll("[data-join-form]").forEach(function (form) {
+    // Use the localized validation messages even when the browser UI is English.
+    form.noValidate = true;
+    form.phone.addEventListener("input", () => {
+      form.phone.value = form.phone.value.replace(/[०-९૦-૯]/g, digit =>
+        String(digit.charCodeAt(0) - (digit >= "૦" ? 0x0ae6 : 0x0966)));
+    });
     let step = 1;
     showStep(form, step);
     form.querySelectorAll("[data-next]").forEach(function (button) {
@@ -510,17 +542,22 @@
         if (errors.length) {
           status.hidden = false;
           status.className = "status error";
-          status.textContent = errors.join(" ");
+          message(status, () => { status.textContent = errors.map(key => t(key)).join(" "); });
           return;
         }
         status.hidden = true;
         step += 1;
         if (step === 3) {
-          form.querySelector("[data-review]").innerHTML =
-            "<p><strong>" + escapeHtml(form.dhaba.value.trim()) + "</strong></p>"
-            + "<p>" + escapeHtml(form.highway.value) + (form.city.value.trim() ? " · " + escapeHtml(form.city.value.trim()) : "") + "</p>"
-            + "<p>" + escapeHtml(form.phone.value.trim()) + "</p>"
-            + "<p>" + escapeHtml(form.parking.value) + " · " + escapeHtml(form.washroom.value) + (form.thali.checked ? " · Highway thali" : "") + "</p>";
+          const review = form.querySelector("[data-review]");
+          message(review, () => {
+            const facilities = [form.parking.value, form.washroom.value];
+            if (form.thali.checked) facilities.push("Highway thali");
+            review.innerHTML =
+              "<p><strong>" + escapeHtml(form.dhaba.value.trim()) + "</strong></p>"
+              + "<p>" + escapeHtml(form.highway.value) + (form.city.value.trim() ? " · " + escapeHtml(form.city.value.trim()) : "") + "</p>"
+              + "<p>" + escapeHtml(form.phone.value.trim()) + "</p>"
+              + "<p>" + facilities.map(key => escapeHtml(t(key))).join(" · ") + "</p>";
+          });
         }
         showStep(form, step);
       });
@@ -533,6 +570,10 @@
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (step < 3) {
+        form.querySelector(`[data-step="${step}"] [data-next]`).click();
+        return;
+      }
       const status = form.querySelector("[data-form-status]");
       const errors = [];
       if (!form.dhaba.value.trim()) errors.push("Enter the dhaba name.");
@@ -542,7 +583,7 @@
       if (errors.length) {
         status.hidden = false;
         status.className = "status error";
-        status.textContent = errors.join(" ");
+        message(status, () => { status.textContent = errors.map(key => t(key)).join(" "); });
         return;
       }
       saveOwner({
@@ -563,12 +604,16 @@
       });
       status.hidden = false;
       status.className = "status ok";
-      status.innerHTML = 'Your details look complete. This preview saved them on this device and hasn’t sent an application or taken payment. <a href="kit.html">Continue to kit setup</a>.';
+      message(status, () => {
+        status.innerHTML = t("Your details look complete. This preview saved them on this device and hasn’t sent an application or taken payment.")
+          + ` <a href="kit.html">${t("Continue to kit setup")}</a>`;
+      });
     });
   });
 
   const contact = document.querySelector("[data-contact-form]");
   if (contact) {
+    contact.noValidate = true;
     contact.addEventListener("submit", function (event) {
       event.preventDefault();
       const status = contact.querySelector("[data-contact-status]");
@@ -576,12 +621,12 @@
       if (!fields.get("name").trim() || !fields.get("role") || !fields.get("message").trim()) {
         status.hidden = false;
         status.className = "status error";
-        status.textContent = "Add your name, role, and message.";
+        message(status, () => { status.textContent = t("Add your name, role, and message."); });
         return;
       }
       status.hidden = false;
       status.className = "status ok";
-      status.textContent = fields.get("name").trim() + " · " + fields.get("role") + " — " + fields.get("message").trim() + " (Preview only, not sent.)";
+      message(status, () => { status.textContent = fields.get("name").trim() + " · " + t(fields.get("role")) + " — " + fields.get("message").trim() + " " + t("(Preview only, not sent.)"); });
     });
   }
 
@@ -609,15 +654,15 @@
   const kit = document.querySelector("[data-kit]");
   if (kit) {
     const data = currentOwner();
-    kit.querySelector("[data-kit-name]").textContent = data.dhaba;
     function paintKit() {
+      kit.querySelector("[data-kit-name]").textContent = t(data.dhaba);
       const latest = currentOwner();
       kit.querySelectorAll("[data-kit-item]").forEach(function (box) {
         const key = box.getAttribute("data-kit-item");
         box.checked = Boolean(latest.kit && latest.kit[key]);
       });
       const done = ["badge", "menu", "qr", "offer"].filter(function (key) { return latest.kit && latest.kit[key]; }).length;
-      kit.querySelector("[data-kit-progress]").textContent = done + " of 4 kit steps ready";
+      kit.querySelector("[data-kit-progress]").textContent = t("{n} of 4 kit steps ready", {n: done});
     }
     kit.querySelectorAll("[data-kit-item]").forEach(function (box) {
       box.addEventListener("change", function () {
@@ -629,7 +674,7 @@
         paintKit();
       });
     });
-    paintKit();
+    localized(paintKit);
   }
 
   const dash = document.querySelector("[data-dashboard]");
@@ -640,24 +685,26 @@
       saveOwner(data);
     }
     function paintDash() {
-      dash.querySelector("[data-dash-name]").textContent = data.dhaba;
-      dash.querySelector("[data-dash-meta]").textContent = data.highway + " · " + data.city;
-      dash.querySelector("[data-offer-text]").textContent = data.offer || "No offer posted yet";
-      dash.querySelector("[name='offer']").value = data.offer || "";
-      dash.querySelector("[data-listing-name]").textContent = data.dhaba;
+      dash.querySelector("[data-dash-name]").textContent = t(data.dhaba);
+      dash.querySelector("[data-dash-meta]").textContent = data.highway + " · " + t(data.city);
+      dash.querySelector("[data-offer-text]").textContent = t(data.offer || "No offer posted yet");
+      const input = dash.querySelector("[name='offer']");
+      if (input.value === (input.defaultValue || "")) input.value = t(data.offer || "");
+      input.defaultValue = t(data.offer || "");
+      dash.querySelector("[data-listing-name]").textContent = t(data.dhaba);
       const open = (data.complaints || []).filter(function (item) { return item.open; }).length;
       dash.querySelector("[data-open-count]").textContent = String(open);
       dash.querySelector("[data-menu-list]").innerHTML = (data.menu || []).map(function (item, i) {
-        return `<li><span>${escapeHtml(item)}</span><button type="button" data-remove="${i}">Remove</button></li>`;
-      }).join("") || "<li>No dishes on the preview menu yet.</li>";
+        return `<li><span>${escapeHtml(t(item))}</span><button type="button" data-remove="${i}">${t("Remove")}</button></li>`;
+      }).join("") || `<li>${t("No dishes on the preview menu yet.")}</li>`;
       dash.querySelector("[data-notes]").innerHTML = (data.complaints || []).map(function (item) {
-        return `<article class="note-card ${item.open ? "" : "done"}"><p>${escapeHtml(item.text)}</p><button type="button" data-resolve="${item.id}">${item.open ? "Mark resolved" : "Resolved"}</button></article>`;
+        return `<article class="note-card ${item.open ? "" : "done"}"><p>${escapeHtml(t(item.text))}</p><button type="button" data-resolve="${item.id}">${t(item.open ? "Mark resolved" : "Resolved")}</button></article>`;
       }).join("");
       const geo = dash.querySelector("[name='geofence']");
       if (geo) geo.checked = Boolean(data.geofence);
       dash.querySelector("[data-geo-copy]").textContent = data.geofence
-        ? "Preview alerts are on. Travelers would see this stop before the turn."
-        : "Preview alerts are off for this sample listing.";
+        ? t("Preview alerts are on. Travelers would see this stop before the turn.")
+        : t("Preview alerts are off for this sample listing.");
     }
     dash.querySelectorAll("[data-tab]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -676,16 +723,17 @@
       if (!text) {
         status.hidden = false;
         status.className = "status error";
-        status.textContent = "Write the offer travelers should see today.";
+        message(status, () => { status.textContent = t("Write the offer travelers should see today."); });
         return;
       }
-      data.offer = text;
+      // Saving an unchanged translated sample should not freeze its language.
+      if (text !== t(data.offer)) data.offer = text;
       if (data.kit) data.kit.offer = true;
       persist();
       paintDash();
       status.hidden = false;
       status.className = "status ok";
-      status.textContent = "Offer updated on the sample listing.";
+      message(status, () => { status.textContent = t("Offer updated on the sample listing."); });
     });
     dash.querySelector("[data-menu-form]").addEventListener("submit", function (event) {
       event.preventDefault();
@@ -722,7 +770,7 @@
         paintDash();
       });
     }
-    paintDash();
+    localized(paintDash);
   }
 
   const start = document.querySelector("[data-start]");
@@ -766,7 +814,7 @@
     featureDemo.querySelector("[data-alert]").addEventListener("click", function () {
       const box = featureDemo.querySelector("[data-alert-box]");
       box.hidden = false;
-      box.textContent = "Preview alert: Sai Prasad Dhaba is 4 km ahead on NH48. Clean washroom · Car + truck parking.";
+      message(box, () => { box.textContent = t("Preview alert: Sai Prasad Dhaba is 4 km ahead on NH48. Clean washroom · Car + truck parking."); });
     });
   }
 })();

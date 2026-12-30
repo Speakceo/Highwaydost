@@ -6,6 +6,9 @@
   <title>How it works — Highway Dost</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="js/translations.js" defer></script>
+  <script src="js/language.js" defer></script>
 </head>
 <body class="site inner how-it-works-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +24,13 @@
       <a href="wallet.html">Wallet</a>
     </nav>
     <a class="btn" href="join.html">Apply to join <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    <label class="language" translate="no">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      <select aria-label="Language" id="language">
+        <option value="en" lang="en">English</option><option value="mr" lang="mr">मराठी</option>
+        <option value="gu" lang="gu">ગુજરાતી</option><option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
   </header>
 
   <main id="main">
@@ -94,6 +104,6 @@
     </div>
     <p class="wrap foot-copy">© 2026 Highway Dost.</p>
   </footer>
-  <script src="js/site.js"></script>
+  <script defer src="js/site.js"></script>
 </body>
 </html>
