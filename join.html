@@ -61,9 +61,14 @@
                 <option value="premium-year">Premium · Yearly · ₹19,990</option>
               </select>
             </label>
-            <label>Dhaba name<input name="dhaba" required autocomplete="organization" placeholder="As written on your signboard"></label>
-            <label>Highway<select name="highway" required><option value="">Choose highway</option><option>NH48</option><option>NH44</option><option>NH65</option></select></label>
-            <label>City or landmark (optional)<input name="city" placeholder="Town or nearest toll plaza"></label>
+            <label>Dhaba name<input name="dhaba" maxlength="80" required autocomplete="organization" placeholder="As written on your signboard"></label>
+            <label>State or union territory<select name="state" required><option value="">Choose state</option></select></label>
+            <div class="road-field">
+              <label>Highway or road<input name="highway" list="road-options" required maxlength="80" autocomplete="off" placeholder="For example NH48 or SH10" aria-describedby="road-help"></label>
+              <datalist id="road-options"></datalist>
+              <p class="form-help" id="road-help" data-road-help>Pick a national highway or expressway, or type any state highway or road.</p>
+            </div>
+            <label>City or landmark (optional)<input name="city" maxlength="80" placeholder="Town or nearest toll plaza"></label>
             <label>Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit Indian mobile number"></label>
             <button type="button" class="btn" data-next>Continue <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button>
           </div>
@@ -132,6 +137,7 @@
     </div>
     <p class="wrap foot-copy">© 2026 Highway Dost.</p>
   </footer>
+  <script defer src="js/dhabas.js"></script>
   <script defer src="js/site.js"></script>
 </body>
 </html>

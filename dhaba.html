@@ -36,7 +36,8 @@
   <main id="main" data-listing>
     <section class="wrap workspace">
       <div class="listing-hero">
-        <div class="stop-cover listing-cover" data-cover data-stop="sai-prasad">
+        <div class="stop-cover listing-cover" data-cover>
+          <img src="assets/img/dhabas/deccan.webp" width="1152" height="864" alt="">
           <span data-meta>Sample listing</span>
           <b class="score" data-score></b>
         </div>
@@ -71,6 +72,13 @@
           <p class="status" data-alert-box hidden></p>
         </aside>
       </div>
+      <section class="nearby" data-nearby hidden>
+        <div class="section-row">
+          <h2>More stops in this state</h2>
+          <a class="text-link" data-nearby-all href="discover.html">See all <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="stop-list" data-nearby-list></div>
+      </section>
     </section>
   </main>
 
@@ -116,6 +124,7 @@
     </div>
     <p class="wrap foot-copy">© 2026 Highway Dost.</p>
   </footer>
+  <script defer src="js/dhabas.js"></script>
   <script defer src="js/site.js"></script>
 </body>
 </html>

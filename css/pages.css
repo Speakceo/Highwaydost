@@ -92,6 +92,11 @@
   animation: ken-burns 20s ease-in-out infinite alternate;
 }
 .banner.scenic { --picture: url("../assets/img/highway-trails.jpg"); }
+.discover-page .banner { --picture: url("../assets/img/dhabas/north.webp"); }
+.owner-cover { --picture: url("../assets/img/dhabas/deccan.webp"); }
+.kit-page .owner-cover { --picture: url("../assets/img/dhabas/south.webp"); }
+.leaderboard-page .banner { --picture: url("../assets/img/dhabas/gujarat.webp"); }
+.wallet-banner { --picture: url("../assets/img/dhabas/east.webp"); }
 .banner .intro:only-child { grid-column: 1 / -1; max-width: 850px; }
 .banner .intro .kicker, .banner em, .banner .intro .text-link, .listing .kicker { color: var(--gold); }
 .banner .intro p { color: #f1eae3; }
@@ -177,10 +182,6 @@
   font-size: .88rem;
   font-weight: 700;
 }
-.stop-cover[data-stop="sai-prasad"] { background-image: linear-gradient(0deg, #211103cf, #150f080d), url("../assets/img/dhaba-night.jpg"); }
-.stop-cover[data-stop="midway"] { background-image: linear-gradient(0deg, #21110370, transparent), url("../assets/img/highway-night.jpg"); }
-.stop-cover[data-stop="gtk"] { background-image: linear-gradient(0deg, #21110388, transparent), url("../assets/img/highway-interchange.jpg"); }
-.stop-cover[data-stop="krishna"] { background: #512013 url("../assets/thali.svg") right -12px center / 190px auto no-repeat; }
 .stop-cover span, .score, .stop-info h3, .stop-info p, .stop-info a, .award-ticket { display: flex; align-items: center; gap: 8px; }
 .score { display: inline-flex; border-radius: 9px; padding: 4px 10px; font-size: .86rem; background: #176344; color: white; font-weight: 700; }
 .score .icon { width: 14px; fill: currentColor; }
@@ -246,7 +247,7 @@
 .feature-columns h3 { margin-top: 16px; }
 .feature-columns p, .trail p { color: var(--muted); margin: 10px 0 0; font-size: .95rem; line-height: 1.7; }
 .feature-photo { width: 100%; object-fit: cover; max-height: 350px; border-radius: 24px; }
-.thali-cover { --picture: url("../assets/img/dhaba-night.jpg"); --shade: linear-gradient(105deg, #1a0d05fa 20%, #351409b0); }
+.thali-cover { --picture: url("../assets/img/dhabas/south.webp"); --shade: linear-gradient(105deg, #1a0d05fa 20%, #351409b0); }
 .thali-art { width: min(100%, 440px); justify-self: center; filter: drop-shadow(0 20px 25px #1307008c); animation: float-slow 6s ease-in-out infinite; }
 .paths { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 0; }
 .paths article { display: flex; flex-direction: column; align-items: start; }
@@ -273,7 +274,7 @@
 .metrics span { font-size: .83rem; font-weight: 600; }
 .listing-banner { padding: 24px; border-radius: 14px; background: linear-gradient(90deg,#1d0f07e8, #21100450), url("../assets/img/dhaba-night.jpg") center / cover; color: white; }
 .listing p { overflow-wrap: anywhere; font-weight: 700; }
-.form-cover { --picture: url("../assets/img/highway-night.jpg"); }
+.form-cover { --picture: url("../assets/img/dhabas/truckstop.webp"); }
 .form-cover .wrap { max-width: 1100px; }
 .form-cover .intro .assurance { display: flex; gap: 10px; align-items: center; font-size: .87rem; font-weight: 600; }
 .assurance .icon { color: #83dfae; }
@@ -477,7 +478,7 @@
 .road-preview {
   display: grid;
   place-items: center;
-  background: linear-gradient(#1a120c55,#1a120cb3), url("../assets/img/highway-interchange.jpg") center / cover;
+  background: linear-gradient(#1a120c55,#1a120cb3), url("../assets/img/dhabas/desert.webp") center / cover;
   border-radius: 24px;
   padding: clamp(20px, 4vw, 52px);
 }
@@ -513,4 +514,34 @@
 
 @media (prefers-reduced-motion: reduce) {
   .inner :is(.btn,.dhaba-card):hover, .stars button:hover .icon { transform: none; }
+}
+
+/* Nationwide discovery */
+.stop-cover { position: relative; isolation: isolate; overflow: hidden; gap: 10px; min-height: 210px; background: #2a1a10; }
+.stop-cover img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.stop-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #140b05e0, #140b0500 62%); }
+.dhaba-card:hover .stop-cover img { transform: scale(1.05); }
+.stop-cover .score { flex: none; }
+.listing-cover { min-height: 360px; }
+.stop-info small { color: var(--muted); font-size: .8rem; font-weight: 600; margin-top: 4px; }
+.select-box select, .route-bar select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.filters .select-box { min-width: 0; max-width: 100%; }
+.filters select { max-width: 240px; }
+.filters .select-box:has(input) { flex: 1 1 300px; }
+.filters .select-box input { flex: 1; min-width: 0; }
+.route-bar label { min-width: 0; }
+.route-bar select { width: 100%; }
+.stop-list .empty .btn { margin-top: 18px; }
+.inner .more { display: flex; margin: 36px auto 0; }
+.board-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; max-width: 100%; }
+.board-controls .select-box { max-width: 100%; }
+.board-controls select { max-width: 260px; }
+.nearby { margin-top: 64px; }
+.road-field .form-help { margin-top: 6px; }
+@media (max-width: 900px) {
+  .filters select { max-width: none; flex: 1; width: 100%; }
+  .listing-cover { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dhaba-card:hover .stop-cover img { transform: none; }
 }
