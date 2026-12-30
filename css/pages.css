@@ -400,6 +400,52 @@
 .stop-cover { text-decoration: none; }
 .menu-add { margin-top: 18px; }
 
+.owner-tools { border-bottom: 1px solid var(--line); }
+.owner-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin: 32px 0 18px; }
+.owner-demo fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.owner-demo legend { color: var(--muted); font-size: .84rem; font-weight: 600; margin-bottom: 12px; }
+.owner-demo label {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: .93rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.owner-demo input { accent-color: var(--saffron); flex: none; width: 18px; height: 18px; margin: 4px 0; }
+.owner-demo label:has(:checked) { border-color: #edc3a6; background: var(--paper-2); }
+.owner-demo strong { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: 5px; }
+.road-preview {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#1a120c55,#1a120cb3), url("../assets/img/highway-interchange.jpg") center / cover;
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 52px);
+}
+.road-preview article { display: none; background: var(--paper); border-radius: 18px; width: min(100%, 370px); padding: 26px; }
+.owner-demo:has([value=alert]:checked) .alert-example,
+.owner-demo:has([value=route]:checked) .route-example,
+.owner-demo:has([value=review]:checked) .review-example { display: block; animation: fade-in-up .35s both; }
+.road-preview h3 { font: 700 1.7rem/1.2 var(--display); }
+.road-preview :is(p,ol) { color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.road-preview ol { padding-left: 22px; }
+.road-preview li::marker { color: var(--saffron-deep); font-weight: 700; }
+.owner-details { margin-top: 44px; border-bottom: 1px solid var(--line); }
+.owner-details details { border-top: 1px solid var(--line); padding-block: 20px; }
+.owner-details summary { display: flex; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 700; }
+.owner-details summary::-webkit-details-marker { display: none; }
+.owner-details summary::after { content: "+"; color: var(--saffron); }
+.owner-details details[open] summary::after { content: "−"; }
+.owner-details p { max-width: 72ch; color: var(--muted); margin-bottom: 0; }
+.owner-details .text-link { margin-top: 12px; }
+@media (max-width: 760px) {
+  .owner-demo { grid-template-columns: 1fr; gap: 18px; }
+  .owner-demo label { padding: 14px 10px; }
+  .road-preview { min-height: 320px; }
+}
+
 @media (max-width: 900px) {
   .route-bar, .listing-hero, .role-grid, .feature-grid, .kit-grid { grid-template-columns: 1fr; }
   .guide-list li, .note-card { flex-direction: column; align-items: start; }
